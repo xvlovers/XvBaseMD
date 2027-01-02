@@ -29,12 +29,12 @@ function isTermux() {
     String(process.env.PREFIX || '').includes('com.termux');
 }
 
-function binaryAsset() {
-  if (process.platform !== 'linux' || isTermux()) return null;
-  if (process.arch === 'x64') return 'yt-dlp_linux';
-  if (process.arch === 'arm64') return 'yt-dlp_linux_aarch64';
-  if (process.arch === 'arm') return 'yt-dlp_linux_armv7l';
-  return null;
+function binaryAssets() {
+  if (process.platform !== 'linux' || isTermux()) return [];
+  if (process.arch === 'x64') return ['yt-dlp_linux', 'yt-dlp_musllinux'];
+  if (process.arch === 'arm64') return ['yt-dlp_linux_aarch64', 'yt-dlp_musllinux_aarch64'];
+  if (process.arch === 'arm') return ['yt-dlp_linux_armv7l'];
+  return [];
 }
 
 async function download(url, dest) {
@@ -53,9 +53,8 @@ async function download(url, dest) {
 }
 
 async function tryInstall(log) {
-  const asset = binaryAsset();
   const attempts = [];
-  if (asset) {
+  for (const asset of binaryAssets()) {
     attempts.push({
       label: `binary ${asset}`,
       fn: () => download(
@@ -120,7 +119,10 @@ export function ensureYtDlp(log = console) {
     log.info('[yt-dlp] belum ada, auto-install...');
     const installed = await tryInstall(log);
     if (installed) log.info(`[yt-dlp] terinstall versi ${installed}`);
-    else log.warn('[yt-dlp] auto-install gagal, fitur .play tidak bisa dipakai');
+    else {
+      log.warn('[yt-dlp] auto-install gagal, fitur .play tidak bisa dipakai');
+      ensuring = null;
+    }
     return installed;
   })().catch((err) => {
     log.warn(`[yt-dlp] ${err.message}`);
