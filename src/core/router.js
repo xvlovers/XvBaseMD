@@ -154,26 +154,31 @@ export async function routeMessage(params) {
       if (typeof plugin.onMessage === 'function') hooks.push(plugin);
     }
     hooks.sort((a, b) => (b.priority || 0) - (a.priority || 0));
-    for (const plugin of hooks) {
-      if (ctx.__handled) break;
+    await Promise.all(hooks.map(async (plugin) => {
+      if (ctx.__handled) return;
       try {
-        await plugin.onMessage(ctx);
+        await Promise.race([
+          plugin.onMessage(ctx),
+          new Promise((r) => setTimeout(r, 3000)),
+        ]);
       } catch (err) {
         console.error(`[ONMESSAGE ${plugin.name}]`, err.message || err);
       }
-    }
+    }));
   }
 
   if (!text) return;
   if (mode === 'self' && !isOwnerUser) return;
 
   if (plugins.noPrefixMap) {
-    for (const [np, plugin] of plugins.noPrefixMap) {
-      if (text.startsWith(np)) {
-        const args = text.slice(np.length).trim();
-        await dispatch({ plugin, ctx, args, command: np, raw: text.slice(np.length) });
-        return;
-      }
+    const entries = [...plugins.noPrefixMap].sort((a, b) => b[0].length - a[0].length);
+    for (const [np, plugin] of entries) {
+      if (!text.startsWith(np)) continue;
+      const rest = text.slice(np.length);
+      if (rest && !/\s$/.test(np) && !/^\s/.test(rest)) continue;
+      const args = rest.trim();
+      await dispatch({ plugin, ctx, args, command: np, raw: rest });
+      return;
     }
   }
 
