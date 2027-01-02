@@ -138,7 +138,7 @@ export async function playInCall({ sock, jid, targetJid, isGroup, filePath, titl
     ? await manager.startVoiceChat(jid)
     : await manager.place(targetJid);
   const player = createAudioPlayer({ behaviors: { noSubscriber: 'play' } });
-  call.subscribe(player);
+  if (isGroup) call.subscribe(player);
   const releaseHold = holdReconnect();
   const presenceTimer = setInterval(() => {
     sock.sendPresenceUpdate?.('available').catch(() => {});
@@ -159,9 +159,17 @@ export async function playInCall({ sock, jid, targetJid, isGroup, filePath, titl
     idleSince: null,
     idleTimer: null,
   };
+  session.subscribed = isGroup;
+  call.on('debug', (event) => {
+    console.log(`[CALL-DEBUG] ${event?.type || 'event'} ${JSON.stringify(event).slice(0, 300)}`);
+  });
   sessions.set(jid, session);
   call.on('stateChange', (oldState, newState) => {
-    console.log(`[CALL] ${jid} ${oldState?.status || '?'} -> ${newState?.status || '?'}`);
+    console.log(`[CALL] ${jid} ${oldState?.status || '?'} -> ${newState?.status || '?'}${newState?.endReason ? ` endReason=${JSON.stringify(newState.endReason)}` : ''}`);
+    if (newState?.status === CallStatus.Active && !session.subscribed) {
+      session.subscribed = true;
+      try { call.subscribe(player); } catch (err) { console.error('[CALL] subscribe', err.message); }
+    }
     if (newState?.status === CallStatus.Ended || newState?.status === 'ended') {
       clearInterval(session.presenceTimer);
   clearTimeout(session.idleTimer);
