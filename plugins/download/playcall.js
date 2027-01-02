@@ -200,6 +200,9 @@ export default {
     if (!res.ok || !v?.filePath) {
       return ctx.reply(`❌ ${res.message || 'Gagal mengunduh lagu'}`);
     }
+    const playTitle = v.source === 'soundcloud'
+      ? `${v.title || arg} · via SoundCloud`
+      : (v.title || arg);
     try {
       const isGroup = ctx.jid.endsWith('@g.us');
       const result = await playInCall({
@@ -211,7 +214,7 @@ export default {
         })(),
         isGroup,
         filePath: v.filePath,
-        title: v.title || arg,
+        title: playTitle,
         onIncoming: makeIncomingHandler(ctx.sock, ctx.db),
         onTrack: (title) => {
           sendCallPanel(ctx, `🎵 *Sedang diputar di call*\n${title}`).catch(() => {});

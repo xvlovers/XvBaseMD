@@ -114,12 +114,13 @@ async function downloadAndSend(ctx, videoId) {
   if (!res.ok || !v?.filePath) {
     return ctx.reply(`❌ ${res.message || 'Gagal mengunduh lagu'}`);
   }
+  const via = v.source === 'soundcloud' ? ' · via SoundCloud' : '';
   const caption =
     `🎵 *${v.title || 'Lagu'}*\n` +
     (v.channel ? `👤 ${v.channel}\n` : '') +
     `⏱ ${fmtDuration(v.durationSec)}` +
     (v.bitrate ? ` · ${Math.round(v.bitrate / 1000)} kbps` : '') +
-    `\n🔗 ${v.url}`;
+    `${via}\n🔗 ${v.url}`;
   try {
     if (v.thumbnail) {
       await ctx.sock.sendMessage(ctx.jid, {
@@ -131,11 +132,12 @@ async function downloadAndSend(ctx, videoId) {
   try {
     const audioBuffer = fs.readFileSync(v.filePath);
     if (!audioBuffer.length) throw new Error('audio kosong');
+    const ext = (v.ext || (v.mimeType === 'audio/mpeg' ? 'mp3' : 'm4a')).replace(/\W/g, '');
     await ctx.sock.sendMessage(ctx.jid, {
       audio: audioBuffer,
       mimetype: v.mimeType || 'audio/mp4',
       ptt: false,
-      fileName: `${(v.title || 'lagu').replace(/[^\w\- ]/g, '').slice(0, 60)}.m4a`,
+      fileName: `${(v.title || 'lagu').replace(/[^\w\- ]/g, '').slice(0, 60)}.${ext}`,
     }, { quoted: ctx.m });
   } catch (err) {
     console.error('[PLAY] audio send error:', err);
@@ -145,15 +147,58 @@ async function downloadAndSend(ctx, videoId) {
   }
 }
 
+async function downloadScResult(ctx, v) {
+  const caption =
+    `🎵 *${v.title || 'Lagu'}*\n` +
+    (v.channel ? `👤 ${v.channel}\n` : '') +
+    `⏱ ${fmtDuration(v.durationSec)}` +
+    (v.bitrate ? ` · ${Math.round(v.bitrate / 1000)} kbps` : '') +
+    ` · via SoundCloud\n🔗 ${v.url || ''}`;
+  try {
+    if (v.thumbnail) {
+      await ctx.sock.sendMessage(ctx.jid, {
+        image: { url: v.thumbnail },
+        caption,
+      }, { quoted: ctx.m });
+    }
+  } catch {}
+  try {
+    const audioBuffer = fs.readFileSync(v.filePath);
+    if (!audioBuffer.length) throw new Error('audio kosong');
+    const ext = (v.ext || (v.mimeType === 'audio/mpeg' ? 'mp3' : 'm4a')).replace(/\W/g, '');
+    await ctx.sock.sendMessage(ctx.jid, {
+      audio: audioBuffer,
+      mimetype: v.mimeType || 'audio/mp4',
+      ptt: false,
+      fileName: `${(v.title || 'lagu').replace(/[^\w\- ]/g, '').slice(0, 60)}.${ext}`,
+    }, { quoted: ctx.m });
+  } catch (err) {
+    console.error('[PLAYSC] audio send error:', err);
+    await ctx.reply(`❌ Gagal kirim audio: ${err.message}`);
+  } finally {
+    try { fs.unlinkSync(v.filePath); } catch {}
+  }
+}
+
 export default {
   name: 'play',
-  command: ['play', 'ytplay', 'lagu', 'playdl'],
+  command: ['play', 'ytplay', 'lagu', 'playdl', 'playsc', 'sc'],
   run: async (ctx) => {
     if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada.');
     const query = ctx.args.trim();
     if (ctx.command === 'playdl') {
       if (!/^[\w-]{11}$/.test(query)) return ctx.reply('❌ Pilihan lagu tidak valid');
       return downloadAndSend(ctx, query);
+    }
+    if (ctx.command === 'playsc' || ctx.command === 'sc') {
+      if (!query) return ctx.reply('❌ Usage: .playsc <judul lagu>');
+      await ctx.reply(`🔎 Mencari *${query}* di SoundCloud...`);
+      const res = await runScraper('ytplay.js', ['sc', query], { useCache: false });
+      const v = res.data?.data || res.data;
+      if (!res.ok || !v?.filePath) {
+        return ctx.reply(`❌ ${res.message || 'Lagu tidak ditemukan di SoundCloud'}`);
+      }
+      return downloadScResult(ctx, v);
     }
     if (!query) return ctx.reply('❌ Usage: .play <judul lagu / url youtube>');
     const urlMatch = query.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
