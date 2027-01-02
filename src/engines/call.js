@@ -62,7 +62,7 @@ export async function getCallManager(sock, onIncoming) {
   let entry = managers.get(sock);
   if (entry) return entry.manager;
   const { createCallManager, createNodeDatachannelDialer, createUdpDialer } = await loadVoip();
-  const nodeDialer = createNodeDatachannelDialer({ timeoutMs: 30_000 });
+  const nodeDialer = createNodeDatachannelDialer({ timeoutMs: 8_000 });
   const udpDialer = createUdpDialer();
   const dialRelay = async (endpoint, events) => {
     try {
