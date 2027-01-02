@@ -1,8 +1,8 @@
-import { extractViewOnce } from '../../src/media.js';
-import { downloadMedia, findFileSha256 } from '../../src/download.js';
-import { lookupRvoById, lookupRvoBySha } from '../../src/rvo-hook.js';
-import { getContextInfo } from '../../src/identity.js';
-import { msg, KIND_LABEL } from '../../src/ui.js';
+import { extractViewOnce } from '../../src/media/media.js';
+import { downloadMedia, findFileSha256 } from '../../src/media/download.js';
+import { lookupRvoById, lookupRvoBySha } from '../../src/media/rvo-hook.js';
+import { getContextInfo } from '../../src/identity/identity.js';
+import { msg, KIND_LABEL } from '../../src/ui/ui.js';
 
 async function sendExtracted(sock, jid, extracted, buffer, quoted) {
   const opts = { quoted };

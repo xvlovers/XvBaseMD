@@ -1,4 +1,4 @@
-import { getSenderJid } from '../../src/identity.js';
+import { getSenderJid } from '../../src/identity/identity.js';
 
 const PATTERNS = {
   ch: /whatsapp\.com\/channel\/[A-Za-z0-9]+/i,

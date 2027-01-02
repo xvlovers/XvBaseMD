@@ -1,6 +1,6 @@
-import { getContextInfo } from '../../src/identity.js';
-import { savePlugin } from '../../src/plugin-manager.js';
-import { reloadPlugins } from '../../src/plugin-loader.js';
+import { getContextInfo } from '../../src/identity/identity.js';
+import { savePlugin } from '../../src/plugin/manager.js';
+import { reloadPlugins } from '../../src/plugin/loader.js';
 
 async function extractCode(sock, m) {
   const ci = getContextInfo(m);

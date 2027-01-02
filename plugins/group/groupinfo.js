@@ -1,4 +1,4 @@
-import { getGroupMeta, shortUser, isAdmin } from '../../src/group.js';
+import { getGroupMeta, shortUser, isAdmin } from '../../src/group/group.js';
 
 export default {
   name: 'groupinfo',

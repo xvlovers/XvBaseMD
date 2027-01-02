@@ -1,4 +1,4 @@
-import { getContextInfo } from '../../src/identity.js';
+import { getContextInfo } from '../../src/identity/identity.js';
 
 const CHANNEL_LINK_RE = /whatsapp\.com\/channel\/([A-Za-z0-9]+)/i;
 

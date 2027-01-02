@@ -1,4 +1,4 @@
-import { runScraper, scraperReady } from '../../engines/scraper.js';
+import { runScraper, scraperReady } from '../../src/engines/scraper.js';
 
 function buildCaption(d) {
   const lines = [];
@@ -18,7 +18,7 @@ export default {
   name: 'mcstalk',
   command: ['mcstalk', 'mc', 'minecraft'],
   run: async (ctx) => {
-    if (!scraperReady()) return ctx.reply('❌ Folder lib/scripts belum ada.');
+    if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada.');
 
     const q = ctx.args.trim();
     if (!q) return ctx.reply('❌ Usage: .mc <username>');

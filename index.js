@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-import { startBot } from './src/bot.js';
-import { loadConfig, loadEnvFile } from './src/config.js';
-import { Database } from './src/database.js';
-import { loadPlugins } from './src/plugin-loader.js';
+import { startBot } from './src/core/bot.js';
+import { loadConfig, loadEnvFile } from './src/core/config.js';
+import { Database } from './src/database/database.js';
+import { loadPlugins } from './src/plugin/loader.js';
+import { ensureYtDlp } from './src/engines/ytdlp.js';
+import { ensureCallDeps } from './src/engines/call.js';
 
 loadEnvFile();
 
@@ -28,6 +30,9 @@ console.log(`   Kategori: ${[...cats.entries()].map(([c, n]) => `${c}:${n}`).joi
 
 console.log(`🤖 ${config.botName}`);
 console.log(`   Auth: ${config.authMode} | Prefix: ${config.prefix} | Akses: ${db.mode}`);
+
+ensureYtDlp();
+ensureCallDeps();
 
 startBot(config, db, plugins).catch((err) => {
   console.error('❌ Bot gagal start:', err);

@@ -1,12 +1,12 @@
-import { getContextInfo } from '../../src/identity.js';
+import { getContextInfo } from '../../src/identity/identity.js';
 import { downloadContentFromMessage, toBuffer } from '@whiskeysockets/baileys';
-import { runScraper, scraperReady, writeTemp, removeTemp } from '../../engines/scraper.js';
+import { runScraper, scraperReady, writeTemp, removeTemp } from '../../src/engines/scraper.js';
 
 export default {
   name: 'catbox',
   command: ['catbox'],
   run: async (ctx) => {
-    if (!scraperReady()) return ctx.reply('❌ Folder lib/scripts belum ada.');
+    if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada.');
 
     const arg = ctx.args.trim();
 

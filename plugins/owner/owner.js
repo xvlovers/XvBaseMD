@@ -1,5 +1,5 @@
-import { extractTargetPhone, normalizePhone } from '../../src/identity.js';
-import { msg, ownerText } from '../../src/ui.js';
+import { extractTargetPhone, normalizePhone } from '../../src/identity/identity.js';
+import { msg, ownerText } from '../../src/ui/ui.js';
 
 export default {
   name: 'owner',

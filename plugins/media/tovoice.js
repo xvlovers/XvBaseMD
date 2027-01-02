@@ -1,6 +1,6 @@
-import { getContextInfo } from '../../src/identity.js';
+import { getContextInfo } from '../../src/identity/identity.js';
 import { downloadContentFromMessage, toBuffer } from '@whiskeysockets/baileys';
-import { toVoice, mediaQueue } from '../../engines/index.js';
+import { toVoice, mediaQueue } from '../../src/engines/index.js';
 
 export default {
   name: 'tovoice',

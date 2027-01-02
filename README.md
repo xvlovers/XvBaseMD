@@ -79,8 +79,9 @@ Two access modes:
 - `rvo-hook` — Proto-level view-once capture. Patches `proto.Message.decode` and `ClientPayload.encode` to preserve media before Baileys strips it
 - `media-cache` — LRU cache of uploaded `imageMessage` protos. Warmup runs 1 s after connect
 - `media-engine` — ffmpeg wrapper: sticker, tomp3, tovoice, compress, thumbnail
-- `scraper` — Subprocess runner for `lib/scripts/*.js` (CommonJS). Auto-detects JSON format, 5 min cache
-- `keepalive` — Presence ping every 60 s + stale watchdog
+- `scraper` — Subprocess runner for `scrapers/*.js` (CommonJS). Auto-detects JSON format, 5 min cache
+- `connection` — Timeout/retry, session validation, reconnect backoff+jitter, heartbeat + stale watchdog, health stats
+- `logger` — Timestamp/level/scope, secret redaction, rotating file log
 - `queue` — `p-queue` for parallel message routing
 
 ### UI
@@ -221,42 +222,33 @@ WaBase/
 ├── package.json
 ├── .env.example
 ├── src/
-│   ├── bot.js
-│   ├── router.js
-│   ├── config.js
-│   ├── database.js
-│   ├── identity.js
-│   ├── plugin-loader.js
-│   ├── plugin-manager.js
-│   ├── helper.js
-│   ├── vcard.js
-│   ├── ui.js
-│   ├── crmstore.js
-│   ├── rvo-hook.js
-│   ├── media.js
-│   └── store.js
-├── engines/
-│   ├── ffmpeg.js
-│   ├── media-cache.js
-│   ├── keepalive.js
-│   ├── queue.js
-│   ├── cache.js
-│   ├── scraper.js
-│   └── index.js
+│   ├── core/        bot.js · router.js · config.js
+│   ├── plugin/      loader.js · manager.js
+│   ├── identity/    identity.js
+│   ├── database/    database.js · crmstore.js · store.js
+│   ├── media/       media.js · download.js · rvo-hook.js
+│   ├── group/       group.js · group-tricks.js
+│   ├── owner/       eval.js · exec.js · sysinfo.js
+│   ├── ui/          ui.js · vcard.js
+│   ├── utils/       helper.js
+│   └── engines/     connection.js · logger.js · ffmpeg.js · scraper.js
+│                    queue.js · cache.js · media-cache.js · keepalive.js · index.js
 ├── plugins/
 │   ├── main/
 │   ├── owner/
 │   ├── group/
 │   ├── media/
-│   ├── scraper/
+│   ├── download/
+│   ├── search/
+│   ├── stalk/
 │   ├── tools/
 │   └── plugin/
-├── lib/
-│   └── scripts/
-├── data/
-│   ├── database.json
-│   ├── crmdb.db
-│   └── tmp/
+├── scrapers/        CommonJS scraper scripts
+├── scripts/
+│   └── check.js
+├── data/            runtime: database.json · crmdb.db · tmp/
+├── session/         runtime: auth credentials
+├── logs/            runtime: bot.log (rotating)
 └── media/
     └── menu.jpg
 ```

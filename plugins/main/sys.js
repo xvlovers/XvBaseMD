@@ -1,5 +1,5 @@
-import { getSystemStats } from '../../src/sysinfo.js';
-import { formatBytes, formatDuration } from '../../src/helper.js';
+import { getSystemStats } from '../../src/owner/sysinfo.js';
+import { formatBytes, formatDuration } from '../../src/utils/helper.js';
 
 function pad(n) {
   return String(n).padStart(2, '0');

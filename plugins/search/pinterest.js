@@ -2,9 +2,9 @@ import {
   generateWAMessageFromContent,
   prepareWAMessageMedia,
 } from '@whiskeysockets/baileys';
-import { runScraper, scraperReady } from '../../engines/scraper.js';
-import { buildVCardContext } from '../../src/vcard.js';
-import { getOrPrepareMedia, invalidate } from '../../engines/media-cache.js';
+import { runScraper, scraperReady } from '../../src/engines/scraper.js';
+import { buildVCardContext } from '../../src/ui/vcard.js';
+import { getOrPrepareMedia, invalidate } from '../../src/engines/media-cache.js';
 
 const MAX_PINS = 5;
 const MIN_CAROUSEL = 2;
@@ -122,7 +122,7 @@ export default {
   name: 'pinterest',
   command: ['pinterest', 'pin'],
   run: async (ctx) => {
-    if (!scraperReady()) return ctx.reply('❌ Folder lib/scripts belum ada.');
+    if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada.');
 
     const raw = ctx.args.trim();
     if (!raw) return ctx.reply('❌ Usage:\n.pin <keyword>\n.pin home');

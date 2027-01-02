@@ -1,5 +1,5 @@
-import crmstore from '../../src/crmstore.js';
-import { truncate } from '../../src/helper.js';
+import crmstore from '../../src/database/crmstore.js';
+import { truncate } from '../../src/utils/helper.js';
 
 const ignoredKeys = new Set(['messageContextInfo', 'senderKeyDistributionMessage']);
 

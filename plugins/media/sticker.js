@@ -1,6 +1,6 @@
-import { getContextInfo } from '../../src/identity.js';
+import { getContextInfo } from '../../src/identity/identity.js';
 import { downloadContentFromMessage, toBuffer } from '@whiskeysockets/baileys';
-import { toSticker, mediaQueue } from '../../engines/index.js';
+import { toSticker, mediaQueue } from '../../src/engines/index.js';
 
 export default {
   name: 'sticker',

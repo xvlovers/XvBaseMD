@@ -1,6 +1,6 @@
-import { getContextInfo } from '../../src/identity.js';
+import { getContextInfo } from '../../src/identity/identity.js';
 import { downloadContentFromMessage, toBuffer } from '@whiskeysockets/baileys';
-import { runScraper, scraperReady, writeTemp, removeTemp } from '../../engines/scraper.js';
+import { runScraper, scraperReady, writeTemp, removeTemp } from '../../src/engines/scraper.js';
 
 const VALID_TIMES = ['1h', '12h', '24h', '72h'];
 
@@ -8,7 +8,7 @@ export default {
   name: 'litterbox',
   command: ['litterbox', 'lbox'],
   run: async (ctx) => {
-    if (!scraperReady()) return ctx.reply('❌ Folder lib/scripts belum ada.');
+    if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada.');
 
     const args = ctx.args.trim().split(/\s+/).filter(Boolean);
     const time = args.find((a) => VALID_TIMES.includes(a.toLowerCase()))?.toLowerCase() || '1h';

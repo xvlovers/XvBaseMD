@@ -1,10 +1,10 @@
-import { runScraper, scraperReady } from '../../engines/scraper.js';
+import { runScraper, scraperReady } from '../../src/engines/scraper.js';
 
 export default {
   name: 'ttdl',
   command: ['ttdl', 'ssstik'],
   run: async (ctx) => {
-    if (!scraperReady()) return ctx.reply('❌ Folder lib/scripts belum ada. Taruh script scraper di sana.');
+    if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada. Taruh script scraper di sana.');
 
     const url = ctx.args.trim();
     if (!url) return ctx.reply('❌ Usage: .ttdl <url tiktok>');

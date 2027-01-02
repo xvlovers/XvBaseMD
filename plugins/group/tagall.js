@@ -1,4 +1,4 @@
-import { getGroupMeta, shortUser } from '../../src/group.js';
+import { getGroupMeta, shortUser } from '../../src/group/group.js';
 
 export default {
   name: 'tagall',

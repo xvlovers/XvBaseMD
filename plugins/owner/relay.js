@@ -1,5 +1,5 @@
-import { getContextInfo } from '../../src/identity.js';
-import crmstore from '../../src/crmstore.js';
+import { getContextInfo } from '../../src/identity/identity.js';
+import crmstore from '../../src/database/crmstore.js';
 
 const ignoredTags = new Set([
   'device-identity', 'quality_control', 'enc', 'hsm', 'verified_name',

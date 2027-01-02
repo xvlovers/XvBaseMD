@@ -1,4 +1,4 @@
-import { runScraper, scraperReady } from '../../engines/scraper.js';
+import { runScraper, scraperReady } from '../../src/engines/scraper.js';
 
 function fmtNum(n) {
   if (n == null) return '-';
@@ -37,7 +37,7 @@ export default {
   name: 'ttstalk',
   command: ['ttstalk', 'tiktok', 'tt'],
   run: async (ctx) => {
-    if (!scraperReady()) return ctx.reply('❌ Folder lib/scripts belum ada.');
+    if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada.');
 
     const q = ctx.args.trim();
     if (!q) return ctx.reply('❌ Usage: .ttstalk <username|@user|url>');

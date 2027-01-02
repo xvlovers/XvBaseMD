@@ -1,4 +1,4 @@
-import { findPluginFile, readPluginFile } from '../../src/plugin-manager.js';
+import { findPluginFile, readPluginFile } from '../../src/plugin/manager.js';
 
 export default {
   name: 'getplugin',

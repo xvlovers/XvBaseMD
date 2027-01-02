@@ -1,5 +1,5 @@
-import { handleEval } from '../../src/eval.js';
-import { msg } from '../../src/ui.js';
+import { handleEval } from '../../src/owner/eval.js';
+import { msg } from '../../src/ui/ui.js';
 
 export default {
   name: 'run',

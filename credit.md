@@ -17,15 +17,33 @@
 
 - Channel: https://whatsapp.com/channel/0029VbCV1ck8fewpdNb2TY2k
 - Version: v1-b
-- Source: `src/crmstore.js`
+- Source: `src/database/crmstore.js`
 - Credit: extract `.crm` / `.insp` payload engine
+
+### SPR Engine (Send Private Relay)
+**by Nixel — NIXCODE / SPRNIXELV1**
+
+- WhatsApp: https://wa.me/6285188349341
+- Channel: https://whatsapp.com/channel/0029VbCV1ck8fewpdNb2TY2k
+- Source: `src/engines/spr.js`
+- Credit: selective message delivery engine — `sendPrivateRelay` / `sPR`,
+  sender-key distribution hanya ke device target terpilih (mode include/exclude,
+  device primary/secondary, LID/PN mapping, reporting token)
+- Dipakai untuk: fitur verifikasi member baru (`.verify`) — pesan captcha SPR
+  yang hanya bisa dilihat member yang baru bergabung
+- Copyright (c) 2026 Nixel. Permission granted to use and modify for personal
+  or commercial projects. Reuploading, reselling, relicensing, or
+  redistributing as a standalone product is prohibited. Do not claim this
+  project as your own original work.
+- Adaptasi WaBase: import `@whiskeysockets/baileys`, tanpa `@hapi/boom`,
+  helper `sendSprText` / `deleteSprMessage`
 
 ### XvScraper
 **by XvLovers**
 
 - Repo: https://github.com/xvlovers/XvScraper
 - Version: 1.0.0 (scripts as-is)
-- Source: `lib/scripts/`
+- Source: `scrapers/`
 - Scripts included:
   - `ssstik.js` — TikTok downloader (via ssstik.io)
   - `pinterest-search.js` — Pinterest search / home feed
@@ -129,4 +147,4 @@
 
 MIT — see `LICENSE` for details.
 
-If you fork, remodify, or redistribute this project, keep this file and the `crmstore` attribution intact.
+If you fork, remodify, or redistribute this project, keep this file and the `crmstore` + SPR Engine attributions intact.

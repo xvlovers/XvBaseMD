@@ -1,4 +1,4 @@
-import { extractTargetPhone, getContextInfo, jidToPhone } from '../../src/identity.js';
+import { extractTargetPhone, getContextInfo, jidToPhone } from '../../src/identity/identity.js';
 
 function targetJid(ctx) {
   const arg = ctx.args.trim();

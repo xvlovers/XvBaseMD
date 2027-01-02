@@ -1,4 +1,4 @@
-import { msg } from '../../src/ui.js';
+import { msg } from '../../src/ui/ui.js';
 
 export default {
   name: 'mode',

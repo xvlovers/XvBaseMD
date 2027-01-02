@@ -1,5 +1,5 @@
-import { handleExec } from '../../src/exec.js';
-import { msg } from '../../src/ui.js';
+import { handleExec } from '../../src/owner/exec.js';
+import { msg } from '../../src/ui/ui.js';
 
 export default {
   name: 'shell',

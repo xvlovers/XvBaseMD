@@ -1,4 +1,4 @@
-import { getGroupMeta, botIsAdmin } from '../../src/group.js';
+import { getGroupMeta, botIsAdmin } from '../../src/group/group.js';
 
 export default {
   name: 'revokelink',

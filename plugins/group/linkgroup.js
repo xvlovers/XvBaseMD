@@ -1,4 +1,4 @@
-import { getGroupMeta } from '../../src/group.js';
+import { getGroupMeta } from '../../src/group/group.js';
 
 export default {
   name: 'linkgroup',

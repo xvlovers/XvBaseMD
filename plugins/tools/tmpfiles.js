@@ -1,6 +1,6 @@
-import { getContextInfo } from '../../src/identity.js';
+import { getContextInfo } from '../../src/identity/identity.js';
 import { downloadContentFromMessage, toBuffer } from '@whiskeysockets/baileys';
-import { runScraper, scraperReady, writeTemp, removeTemp } from '../../engines/scraper.js';
+import { runScraper, scraperReady, writeTemp, removeTemp } from '../../src/engines/scraper.js';
 
 const VALID_EXPIRE = ['1', '60', '1440', '10080', '43200'];
 const EXPIRE_LABEL = {
@@ -15,7 +15,7 @@ export default {
   name: 'tmpfiles',
   command: ['tmpfiles', 'tmpf'],
   run: async (ctx) => {
-    if (!scraperReady()) return ctx.reply('❌ Folder lib/scripts belum ada.');
+    if (!scraperReady()) return ctx.reply('❌ Folder scrapers belum ada.');
 
     const arg = ctx.args.trim();
     const expire = VALID_EXPIRE.includes(arg) ? arg : null;

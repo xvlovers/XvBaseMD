@@ -1,5 +1,5 @@
-import { findPluginFile, deletePlugin } from '../../src/plugin-manager.js';
-import { reloadPlugins } from '../../src/plugin-loader.js';
+import { findPluginFile, deletePlugin } from '../../src/plugin/manager.js';
+import { reloadPlugins } from '../../src/plugin/loader.js';
 
 export default {
   name: 'delplugin',

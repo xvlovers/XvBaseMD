@@ -5,10 +5,10 @@ import {
   generateWAMessageFromContent,
   prepareWAMessageMedia,
 } from '@whiskeysockets/baileys';
-import { getPlugins } from '../../src/plugin-loader.js';
-import { isGroupJid } from '../../src/helper.js';
-import { buildVCardContext } from '../../src/vcard.js';
-import { getOrPrepareMedia, invalidate } from '../../engines/media-cache.js';
+import { getPlugins } from '../../src/plugin/loader.js';
+import { isGroupJid } from '../../src/utils/helper.js';
+import { buildVCardContext } from '../../src/ui/vcard.js';
+import { getOrPrepareMedia, invalidate } from '../../src/engines/media-cache.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const IMAGE_PATH = path.join(here, '../../media/menu.jpg');

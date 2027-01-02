@@ -1,6 +1,6 @@
-import { getContextInfo } from '../../src/identity.js';
-import crmstore from '../../src/crmstore.js';
-import { msg } from '../../src/ui.js';
+import { getContextInfo } from '../../src/identity/identity.js';
+import crmstore from '../../src/database/crmstore.js';
+import { msg } from '../../src/ui/ui.js';
 
 const ignoredAttrs = new Set([
   'id', 'from', 'to', 'participant', 'recipient', 'type', 'sts',

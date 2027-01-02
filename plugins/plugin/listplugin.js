@@ -1,4 +1,4 @@
-import { getPlugins } from '../../src/plugin-loader.js';
+import { getPlugins } from '../../src/plugin/loader.js';
 
 export default {
   name: 'listplugin',

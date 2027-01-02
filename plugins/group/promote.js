@@ -1,7 +1,7 @@
 import {
   getGroupMeta, botIsAdmin, isAdmin,
   resolveTargets, shortUser, statusOk, statusLabel,
-} from '../../src/group.js';
+} from '../../src/group/group.js';
 
 export default {
   name: 'promote',
