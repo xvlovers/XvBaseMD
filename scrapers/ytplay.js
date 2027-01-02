@@ -90,9 +90,14 @@ async function player(videoId) {
     `https://www.youtube.com/watch?v=${videoId}`,
   ];
   let lastErr = null;
+  const clients = [null, 'android', 'ios', 'tv', 'web_safari'];
   for (const bin of findYtDlp()) {
+   for (const client of clients) {
     try {
-      const stdout = await runYtDlp(bin, args);
+      const clientArgs = client
+        ? ['--extractor-args', `youtube:player_client=${client}`, '--retries', '3', '--fragment-retries', '3', ...args]
+        : ['--retries', '3', '--fragment-retries', '3', ...args];
+      const stdout = await runYtDlp(bin, clientArgs);
       const meta = JSON.parse(stdout.trim().split('\n').at(-1));
       const filePath = meta._filename || meta.requested_downloads?.[0]?.filepath;
       if (!filePath || !fs.existsSync(filePath)) throw new Error('File audio tidak ditemukan');
@@ -108,7 +113,8 @@ async function player(videoId) {
       };
     } catch (err) {
       lastErr = err;
-      if (err.code === 'ENOENT') continue;
+      if (err.code === 'ENOENT') break;
+      if (/403|Forbidden|Sign in to confirm|bot/i.test(String(err.stderr || err.message || ''))) continue;
       if (/CERTIFICATE_VERIFY_FAILED|certificate verify failed/i.test(String(err.stderr || ''))) {
         try {
           const stdout = await runYtDlp(bin, ['--no-check-certificates', ...args]);
@@ -132,6 +138,7 @@ async function player(videoId) {
       }
       break;
     }
+   }
   }
   if (lastErr?.code === 'ENOENT') {
     throw new Error('yt-dlp belum siap, tunggu auto-install selesai lalu coba lagi');
