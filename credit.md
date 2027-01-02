@@ -39,7 +39,7 @@
   helper `sendSprText` / `deleteSprMessage`
 
 ### XvScraper
-**by XvLovers**
+**by Xvlovers**
 
 - Repo: https://github.com/xvlovers/XvScraper
 - Version: 1.0.0 (scripts as-is)

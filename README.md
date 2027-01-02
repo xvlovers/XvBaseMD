@@ -1,52 +1,44 @@
-
 <div align="center">
 
-<svg width="520" height="140" viewBox="0 0 520 140" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e5e7eb"/>
-      <stop offset="50%" stop-color="#22c55e"/>
-      <stop offset="100%" stop-color="#e5e7eb"/>
-      <animate attributeName="x1" values="0%;100%;0%" dur="8s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="100%;0%;100%" dur="8s" repeatCount="indefinite"/>
-    </linearGradient>
-  </defs>
-  <text x="260" y="82" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="60" font-weight="800" fill="url(#titleGrad)" letter-spacing="-2">XvBot</text>
-  <text x="260" y="110" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#6b7280" letter-spacing="4">WHATSAPP BOT FRAMEWORK</text>
-  <line x1="160" y1="128" x2="360" y2="128" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0 200">
-    <animate attributeName="stroke-dasharray" from="0 200" to="200 0" dur="2s" fill="freeze"/>
-  </line>
-</svg>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=180&color=0:0d1117,50:14532d,100:22c55e&text=XvBot&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=WHATSAPP%20BOT%20FRAMEWORK%20%C2%B7%20v1.1.0&descSize=16&descAlignY=62&animation=fadeIn" width="100%" alt="XvBot"/>
 
 <br/>
 
-<svg width="480" height="26" viewBox="0 0 480 26" xmlns="http://www.w3.org/2000/svg">
-  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#c9d1d9">
-    <rect x="0" y="0" width="118" height="26" rx="13" fill="#0d1117" stroke="#30363d"/>
-    <circle cx="13" cy="13" r="3" fill="#22c55e"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
-    <text x="22" y="16">node 22.13+</text>
-    <rect x="126" y="0" width="118" height="26" rx="13" fill="#0d1117" stroke="#30363d"/>
-    <circle cx="139" cy="13" r="3" fill="#22c55e"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" begin="0.3s" repeatCount="indefinite"/></circle>
-    <text x="148" y="16">baileys 7.3</text>
-    <rect x="252" y="0" width="100" height="26" rx="13" fill="#0d1117" stroke="#30363d"/>
-    <circle cx="265" cy="13" r="3" fill="#22c55e"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" begin="0.6s" repeatCount="indefinite"/></circle>
-    <text x="274" y="16">esm native</text>
-    <rect x="360" y="0" width="112" height="26" rx="13" fill="#0d1117" stroke="#30363d"/>
-    <circle cx="373" cy="13" r="3" fill="#22c55e"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" begin="0.9s" repeatCount="indefinite"/></circle>
-    <text x="382" y="16">MIT license</text>
-  </g>
-</svg>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=18&duration=2600&pause=900&color=22C55E&center=true&vCenter=true&width=640&lines=Play+music+in+voice+chat+%F0%9F%8E%B5;Group+guards+%2B+member+verify+%F0%9F%9B%A1%EF%B8%8F;Plugin+system%2C+menu+auto-generated+%F0%9F%A7%A9;Termux+%C2%B7+VPS+%C2%B7+Pterodactyl+%F0%9F%9A%80" alt="typing"/>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node"/>
+<img src="https://img.shields.io/badge/Baileys-7.3.1-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="Baileys"/>
+<img src="https://img.shields.io/badge/ESM-Native-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="ESM"/>
+<img src="https://img.shields.io/badge/Version-1.1.0-22c55e?style=for-the-badge" alt="Version"/>
+<img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT"/>
+
+<br/><br/>
+
+<a href="https://github.com/xvlovers/XvBaseMD"><img src="https://img.shields.io/badge/GitHub-xvlovers%2FXvBaseMD-181717?style=flat-square&logo=github&logoColor=white" alt="Repo"/></a>
+<img src="https://img.shields.io/badge/Author-Xvlovers-22c55e?style=flat-square" alt="Author"/>
 
 </div>
+
+---
 
 <div align="center">
-<svg width="600" height="2" viewBox="0 0 600 2" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="1" x2="600" y2="1" stroke="#30363d" stroke-width="1" stroke-dasharray="2 4"/>
-  <line x1="0" y1="1" x2="600" y2="1" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0 600">
-    <animate attributeName="stroke-dasharray" from="0 600" to="600 0" dur="2s" fill="freeze"/>
-  </line>
-</svg>
+
+### ✨ Highlight v1.1.0
+
+<table>
+<tr>
+<td align="center" width="25%">🎵<br/><b>.play</b><br/>10 hasil + tombol<br/>Pilih Lagu</td>
+<td align="center" width="25%">📞<br/><b>.playcall</b><br/>Musik di voice chat<br/>panel kontrol</td>
+<td align="center" width="25%">🛡️<br/><b>Group Guards</b><br/>anti-forward, mention,<br/>spam stiker, hidetag</td>
+<td align="center" width="25%">🔑<br/><b>Akses Member</b><br/>addakses / delakses<br/>playcall pribadi</td>
+</tr>
+</table>
+
 </div>
+
+---
 
 ## Overview
 
@@ -292,9 +284,9 @@ Restore the archive to skip re-pairing after a reset.
 
 Credits
 
-· Author — XvLovers
+· Author — Xvlovers
 · crmstore — Nixel (channel)
-· XvScraper — XvLovers
+· XvScraper — Xvlovers
 
 Full list in CREDITS.md.
 
