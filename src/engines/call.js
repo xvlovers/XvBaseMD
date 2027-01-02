@@ -161,6 +161,7 @@ export async function playInCall({ sock, jid, targetJid, isGroup, filePath, titl
   };
   sessions.set(jid, session);
   call.on('stateChange', (oldState, newState) => {
+    console.log(`[CALL] ${jid} ${oldState?.status || '?'} -> ${newState?.status || '?'}`);
     if (newState?.status === CallStatus.Ended || newState?.status === 'ended') {
       clearInterval(session.presenceTimer);
   clearTimeout(session.idleTimer);
@@ -172,8 +173,22 @@ export async function playInCall({ sock, jid, targetJid, isGroup, filePath, titl
       }
     }
   });
-  await playNext(jid, session);
-  entersState(call, CallStatus.Active, 60_000).catch(() => {});
+  entersState(call, CallStatus.Active, 60_000)
+    .then(() => {
+      if (sessions.get(jid) === session && !session.now && session.queue.length) {
+        playNext(jid, session).catch((err) => console.error('[CALL] play', err.message));
+      }
+    })
+    .catch(() => {
+      if (sessions.get(jid) === session && !session.now && session.queue.length) {
+        playNext(jid, session).catch((err) => console.error('[CALL] play', err.message));
+      }
+    });
+  setTimeout(() => {
+    if (sessions.get(jid) === session && !session.now && session.queue.length) {
+      playNext(jid, session).catch((err) => console.error('[CALL] play', err.message));
+    }
+  }, 20_000).unref?.();
   return { queued: false, title };
 }
 

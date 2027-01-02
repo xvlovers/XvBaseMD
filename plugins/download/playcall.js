@@ -205,7 +205,10 @@ export default {
       const result = await playInCall({
         sock: ctx.sock,
         jid: ctx.jid,
-        targetJid: getSenderJid(ctx.m),
+        targetJid: (() => {
+          const phone = (ctx.candidates || []).find((c) => /^\d{8,15}$/.test(String(c)));
+          return phone ? `${phone}@s.whatsapp.net` : getSenderJid(ctx.m);
+        })(),
         isGroup,
         filePath: v.filePath,
         title: v.title || arg,
