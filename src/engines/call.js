@@ -118,7 +118,7 @@ async function playNext(jid, session) {
   const ffmpeg = await resolveFfmpeg();
   const proc = spawn(ffmpeg, [
     '-v', 'error', '-i', next.filePath,
-    '-af', 'highpass=f=70,aresample=16000:resampler=soxr:precision=28,dynaudnorm=f=250:g=15:m=8,alimiter=limit=0.95',
+    '-af', 'highpass=f=90,equalizer=f=250:width_type=o:width=1:g=-4,equalizer=f=3000:width_type=o:width=1:g=5,treble=g=6:f=6000,aresample=16000:resampler=soxr:precision=28,dynaudnorm=f=250:g=15:m=8,alimiter=limit=0.95',
     '-ac', '1', '-ar', '16000', '-f', 's16le', 'pipe:1',
   ], { stdio: ['ignore', 'pipe', 'ignore'] });
   session.ffmpegProc = proc;
