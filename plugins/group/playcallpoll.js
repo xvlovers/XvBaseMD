@@ -22,7 +22,7 @@ async function finishPoll(ctx, pollId) {
     if (votes > best) { best = votes; winner = opt; }
   }
   await ctx.sock.sendMessage(poll.jid, { text: `🏆 Voting selesai, pemenang: ${winner.song.title} (${Math.max(best, 0)} suara)\nMemutar di voice chat...` });
-  const dl = await runScraper('ytplay', ['download', winner.song.videoId]);
+  const dl = await runScraper('ytplay.js', ['download', winner.song.videoId]);
   const data = dl.data?.data || dl.data;
   await playInCall({
     sock: ctx.sock,
@@ -62,8 +62,8 @@ export default {
   },
   run: async (ctx) => {
     const query = ctx.args.trim();
-    if (!query) return ctx.reply('❌ Usage:.playcallpoll <query>');
-    const res = await runScraper('ytplay', ['search', query]);
+    if (!query) return ctx.reply('❌ Usage: .playcallpoll <query>');
+    const res = await runScraper('ytplay.js', ['search', query]);
     const data = res.data?.data || res.data;
     const songs = (data?.results || []).slice(0, 4);
     if (songs.length < 2) return ctx.reply('❌ Hasil kurang dari 2 lagu.');

@@ -64,10 +64,10 @@ export default {
   command: ['ttsearch', 'tts'],
   run: async (ctx) => {
     const query = ctx.args.trim();
-    if (!query) return ctx.reply('❌ Usage:.ttsearch <query>');
+    if (!query) return ctx.reply('❌ Usage: .ttsearch <query>');
     let res;
     try {
-      res = await runScraper('ttsearch', [query]);
+      res = await runScraper('ttsearch.js', [query]);
     } catch (err) {
       return ctx.reply(`❌ ${err.message}`);
     }
