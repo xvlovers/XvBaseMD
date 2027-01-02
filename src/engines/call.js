@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -103,13 +104,21 @@ async function playNext(jid, session) {
   session.idleSince = null;
   session.now = next;
   session.paused = false;
-  const { createAudioResource, AudioPlayerStatus } = await loadVoip();
-  const resource = createAudioResource(next.filePath, { inlineVolume: true });
+  const { createAudioResource, AudioPlayerStatus, StreamType } = await loadVoip();
+  const ffmpeg = await resolveFfmpeg();
+  const proc = spawn(ffmpeg, [
+    '-v', 'error', '-i', next.filePath,
+    '-af', 'highpass=f=70,aresample=16000:resampler=soxr:precision=28,dynaudnorm=f=250:g=15:m=8,alimiter=limit=0.95',
+    '-ac', '1', '-ar', '16000', '-f', 's16le', 'pipe:1',
+  ], { stdio: ['ignore', 'pipe', 'ignore'] });
+  session.ffmpegProc = proc;
+  const resource = createAudioResource(proc.stdout, { inputType: StreamType.Raw, inlineVolume: true });
   resource.volume?.setVolume(session.volume);
   session.resource = resource;
   session.player.play(resource);
   session.onTrack?.(next.title);
   session.player.once(AudioPlayerStatus.Idle, () => {
+    try { session.ffmpegProc?.kill('SIGKILL'); } catch {}
     try { fs.unlinkSync(next.filePath); } catch {}
     if (sessions.get(jid) === session && session.now === next) {
       playNext(jid, session).catch((err) => console.error('[CALL] next', err.message));
