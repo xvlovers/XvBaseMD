@@ -50,6 +50,8 @@
 
 ## Overview
 
+Version **1.1.0**
+
 XvBot is a WhatsApp bot framework built on [Baileys](https://github.com/WhiskeySockets/Baileys). Every command is a plugin file in `plugins/<category>/` — the menu generates itself from folder structure. Owner resolution runs through a candidate set so LID and `participantAlt` work correctly. Text replies are wrapped in a fake vCard quote.
 
 Two access modes:
@@ -66,9 +68,10 @@ Two access modes:
 | Category | Commands |
 | --- | --- |
 | **main** | `menu` · `allmenu` · `ping` · `sys` · `restart` |
-| **owner** | `crm` · `insp` · `relay` · `lastchat` · `run` · `sh` · `eval` · `mode` · `autodisapper` |
-| **group** | `promote` · `demote` · `kick` · `add` · `listadmin` · `listmember` · `groupinfo` · `linkgroup` · `revokelink` · `setdesc` · `setname` · `tagall` · `hidetag` · `antilink*` |
+| **owner** | `crm` · `insp` · `relay` · `lastchat` · `run` · `sh` · `eval` · `mode` · `autodisapper` · `cekbot` · `addakses` · `delakses` · `listakses` |
+| **group** | `promote` · `demote` · `kick` · `add` · `listadmin` · `listmember` · `groupinfo` · `linkgroup` · `revokelink` · `setdesc` · `setname` · `tagall` · `hidetag` · `antilink*` · `antiforward` · `antimention` · `antispamstc` · `antiht` · `verify` · `ban` · `unban` |
 | **media** | `sticker` · `tomp3` · `tovoice` · `compress` · `thumbnail` · `rvo` |
+| **download** | `play` · `playcall` · `sesi` · `stopcall` · `pausecall` · `resumecall` · `skipcall` · `queuecall` · `volcall` · `anticall` · `ttdl` |
 | **scraper** | `ttdl` · `igstalk` · `ttstalk` · `robloxstalk` · `mcstalk` · `pinterest` · `catbox` · `litterbox` · `tmpfiles` |
 | **tools** | `idch` · `getpp` · `ceknomor` |
 | **plugin** | `addplugin` · `getplugin` · `listplugin` · `delplugin` |
@@ -83,6 +86,9 @@ Two access modes:
 - `connection` — Timeout/retry, session validation, reconnect backoff+jitter, heartbeat + stale watchdog, health stats
 - `logger` — Timestamp/level/scope, secret redaction, rotating file log
 - `queue` — `p-queue` for parallel message routing
+- `spr` — Selective message delivery (`sendPrivateRelay`, by Nixel). Powers `.verify` captcha and `.antiht` warning, visible only to the target member
+- `ytdlp` — Auto-installs yt-dlp at bot start (official binary on Linux VPS/Pterodactyl, Python zipapp + pkg/pip fallback on Termux). Powers `.play` / `.playcall`
+- `call` — Voice call engine via `baileys-voip` + `node-datachannel` (auto-installed at start). Group voice chat or DM call, queue, pause/skip/volume, idle-wait, anti-reconnect hold during calls
 
 ### UI
 
@@ -90,6 +96,13 @@ Two access modes:
 - **Reply** — every text reply wrapped in vCard quote (Meta AI default)
 - **Auto-disappear** — optional `afterReadDuration` on text replies
 - **Antilink** — per-group link detection for channel, group, YouTube, TikTok, Instagram, Facebook, Twitter, Reddit, or all. V2 mode kicks after delete
+- **Group guards** — `antiforward` (channel forwards), `antimention` (status mentions), `antispamstc` (sticker spam, default 5), `antiht` (hidetag from non-admins). All per-group, default OFF, enabled only in the group where the command is typed
+- **Verify** — new members get a 30-second SPR captcha only they can see; timeout = auto-kick
+- **Play** — `.play <query>` sends top thumbnail + up to 10 results with Pilih Lagu / Play Teratas / YouTube buttons
+- **Playcall** — `.playcall <query>` plays music into a group voice chat or DM call with a control panel (pause/resume/skip/queue/stop). Song end keeps the call connected and waits for the next request (auto-end after 10 min idle). Regular members: group only. Owner and `.addakses` members: DM allowed
+- **Ban group** — `.ban` makes the bot fully silent in that group for everyone except owner, even in public mode. `.unban` restores
+- **Akses** — `.addakses` / `.delakses` / `.listakses` (owner) grant members special access, e.g. playcall in DM
+- **Cekbot** — `.cekbot` (owner) one-command health check: session, yt-dlp, ffmpeg, call dependencies, mode, guards
 
 ---
 
@@ -233,6 +246,7 @@ WaBase/
 │   ├── utils/       helper.js
 │   └── engines/     connection.js · logger.js · ffmpeg.js · scraper.js
 │                    queue.js · cache.js · media-cache.js · keepalive.js · index.js
+│                    spr.js · ytdlp.js · call.js
 ├── plugins/
 │   ├── main/
 │   ├── owner/
