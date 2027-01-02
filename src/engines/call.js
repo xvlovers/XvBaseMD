@@ -61,8 +61,18 @@ export function ensureCallDeps(log = console) {
 export async function getCallManager(sock, onIncoming) {
   let entry = managers.get(sock);
   if (entry) return entry.manager;
-  const { createCallManager } = await loadVoip();
-  const manager = createCallManager(sock);
+  const { createCallManager, createNodeDatachannelDialer, createUdpDialer } = await loadVoip();
+  const nodeDialer = createNodeDatachannelDialer({ timeoutMs: 30_000 });
+  const udpDialer = createUdpDialer();
+  const dialRelay = async (endpoint, events) => {
+    try {
+      return await nodeDialer(endpoint, events);
+    } catch (err) {
+      console.error('[CALL] relay datachannel gagal, coba UDP:', err.message);
+      return udpDialer(endpoint, events);
+    }
+  };
+  const manager = createCallManager(sock, { dialRelay });
   entry = { manager };
   managers.set(sock, entry);
   manager.on('error', (err) => console.error('[CALL]', err.message || err));
