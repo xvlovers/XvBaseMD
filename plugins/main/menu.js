@@ -214,15 +214,54 @@ export default {
     const mentions = sender.jid ? [sender.jid] : [];
 
     if (ctx.command === 'allmenu') {
-      const lines = [];
+      const total = [...byCat.values()].reduce((a, b) => a + b.length, 0);
+      const lines = [
+        `*${bold(ctx.config.botName.toUpperCase())}*`,
+        `${total} command · ${byCat.size} kategori · mode ${ctx.mode}`,
+        '',
+      ];
       for (const [cat, items] of sortedCategories(byCat)) {
-        lines.push(`📂 *${bold(cat.toUpperCase())}*`);
-        for (const p of items.slice().sort((a, b) => (a.command[0] || '').localeCompare(b.command[0] || ''))) {
-          lines.push(`  ${prefix}${p.command[0] || p.name}`);
+        const cmds = items
+          .slice()
+          .sort((a, b) => (a.command[0] || '').localeCompare(b.command[0] || ''))
+          .map((p) => `${prefix}${p.command[0] || p.name}`);
+        lines.push(`*${bold(cat.toUpperCase())}*  _${items.length}_`);
+        for (let i = 0; i < cmds.length; i += 3) {
+          lines.push(cmds.slice(i, i + 3).join('   '));
         }
         lines.push('');
       }
-      return ctx.reply(lines.join('\n').trim());
+      const bodyText = lines.join('\n').trim();
+      try {
+        await sendInteractive(ctx, {
+          bodyText,
+          footerText: `© ${ctx.config.botName}`,
+          mentions,
+          buttons: [
+            buildSingleSelect(byCat, prefix, 'List Menu'),
+            {
+              name: 'quick_reply',
+              buttonParamsJson: JSON.stringify({
+                display_text: 'Menu Utama',
+                id: `${prefix}menu`,
+                icon: 'DEFAULT',
+              }),
+            },
+            {
+              name: 'cta_url',
+              buttonParamsJson: JSON.stringify({
+                display_text: 'Channel',
+                url: CHANNEL_URL,
+                webview_interaction: true,
+              }),
+            },
+          ],
+        });
+      } catch (err) {
+        console.error('[MENU] allmenu err:', err);
+        await ctx.reply(bodyText);
+      }
+      return;
     }
 
     const catArg = ctx.args.trim().toLowerCase();
